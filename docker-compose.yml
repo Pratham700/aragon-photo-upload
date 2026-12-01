@@ -1,0 +1,15 @@
+# Local stand-ins for the AWS pieces. Real AWS = change env vars only, no code change.
+name: aragon-photo-upload   # fixed name, so containers do not depend on the folder name
+services:
+  db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: aragon, POSTGRES_PASSWORD: aragon, POSTGRES_DB: aragon }
+    ports: ["5433:5432"]
+  s3:
+    image: adobe/s3mock:latest   # S3 API emulator
+    environment:
+      COM_ADOBE_TESTING_S3MOCK_STORE_INITIAL_BUCKETS: aragon-images
+    ports: ["9090:9090"]
+  sqs:
+    image: softwaremill/elasticmq-native:latest   # SQS API emulator
+    ports: ["9324:9324"]

@@ -1,0 +1,14 @@
+{
+  "name": "aragon-image-upload",
+  "private": true,
+  "scripts": {
+    "infra": "docker compose up -d",
+    "bootstrap": "pnpm install && pnpm --filter aragon-server migrate",
+    "demo": "APP_MODE=demo pnpm --parallel --filter aragon-server --filter aragon-web run \"/^dev(:api)?$/\"",
+    "scale": "APP_MODE=scale pnpm --parallel -r run \"/^dev/\"",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm --filter aragon-server test",
+    "qa": "pnpm --filter aragon-server qa"
+  },
+  "packageManager": "pnpm@10.32.1"
+}

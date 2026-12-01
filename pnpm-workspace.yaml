@@ -1,0 +1,10 @@
+packages:
+  - server
+  - face-service
+  - web
+# pnpm 10 skips install scripts unless they are allowed here
+onlyBuiltDependencies:
+  - esbuild
+  - sharp
+ignoredBuiltDependencies:
+  - core-js
